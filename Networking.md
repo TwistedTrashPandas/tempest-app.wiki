@@ -29,4 +29,4 @@
   - Add the script to a synchronized object with a _ServerObject_ attached to it
   - Set the attribute _NetworkMessageType:networkMessageType_ on the object/prefab to your newly created type
 - **Different behaviour for client / server:**
-  - The NetworkBehaviour methods StartServer(), UpdateServer() and OnDestroyServer() are basically Start(), Update(), OnDestroy() methods of the MonoBehaviour when the object is on the server. Otherwise StartClient(), UpdateClient() and OnDestroyClient() will be called. If you want to add e.g. OnCollisionEnter(...) with different behaviour on the server/client you can check the bool:onServer attribute of the ServerObject in an if-statement.
+  - The NetworkBehaviour methods StartServer(), UpdateServer() and OnDestroyServer() are basically Start(), Update(), OnDestroy() methods of the MonoBehaviour when the object is on the server. Otherwise StartClient(), UpdateClient() and OnDestroyClient() will be called. If you want to add e.g. OnCollisionEnter(...) with different behaviour on the server/client you can check the _bool:onServer_ attribute of the ServerObject in an if-statement.
