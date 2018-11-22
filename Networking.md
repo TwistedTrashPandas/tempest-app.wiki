@@ -10,7 +10,7 @@
 ## Functionality
 - Synchronize transforms (position, rotation, scale, parent, instantiate, destroy)
 - Send custom messages from a client to the server
-- Handle custom messages from clients on the server
+- Handle custom messages from a client on the server
 - Set different behaviour for the object when it is on the client and when it is on the server
 
 ## How to use
