@@ -1,5 +1,3 @@
-# Networking
-
 ## General setup
 - Steam peer-to-peer networking using the Facepunch.Steamworks API
 - Steam has to be running in the background for the networking to work
