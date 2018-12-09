@@ -2,6 +2,7 @@
 - Steam peer-to-peer networking using the Facepunch.Steamworks API
 - Steam has to be running in the background for the networking to work
 - One player runs the server scene and the client scene at the same time, all other players only run the client scene
+- The server scene needs a GameServer object and the client scene a GameClient object
 - Server scene should do everything (movement, physics, ...), the client scene just automatically spawns all the objects and sends player input to the server
 - All objects in the client scene have to be on the layer _Client_ and all objects in the server scene have to be on the layer _Server_
 - Display1 shows the game from the client camera, Display2 shows the game from the server camera and the SceneView shows both perspectives
