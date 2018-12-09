@@ -20,13 +20,12 @@
   - Add _ServerObject_ script to that prefab and set the attribute _string:resourceName_ to its name
   - Create instances of this prefab only in the server scene
   - The prefab should be spawned and synchronized for all instances in the client scene
-  - You should not have physics on the client object (e.g. don’t add Rigidbody to the prefab because only the server should determine all the movement)
+  - You should not have physics on the client object (you can check the client properties to remove colliders and rigidbodies on the client)
 - **Custom messages over script:**
   - Right click in a folder in the inspector and select _Create/C# Script NetworkBehaviour_
   - The template script should be created and opened
   - Look at the example from the script and change it accordingly
-  - Add a new _NetworkMessageType_ for your messages in _NetworkMessages.cs_
   - Add the script to a synchronized object with a _ServerObject_ attached to it
-  - Set the attribute _NetworkMessageType:networkMessageType_ on the object/prefab to your newly created type
+  - You can override the OnClientMessageReceivedRaw(...) function if you want to save data by sending only the bytes instead of a JSON string. You can use the ByteSerializer class to convert a struct into a byte array and the other way around but keep in mind that the struct has to be fixed size and also below 1192 bytes.
 - **Different behaviour for client / server:**
   - The NetworkBehaviour methods StartServer(), UpdateServer() and OnDestroyServer() are basically Start(), Update(), OnDestroy() methods of the MonoBehaviour when the object is on the server. Otherwise StartClient(), UpdateClient() and OnDestroyClient() will be called. If you want to add e.g. OnCollisionEnter(...) with different behaviour on the server/client you can check the _bool:onServer_ attribute of the ServerObject in an if-statement.
