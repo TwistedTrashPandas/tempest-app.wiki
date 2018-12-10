@@ -20,7 +20,7 @@
   - Set the layer of the object to _Server_
   - Save the object as a Prefab in the _Resources/ServerObjects/_ folder
   - Create instances of this prefab only in the server scene
-  - The prefab should be spawned and synchronized for all instances in the client scene
+  - The object should be spawned and synchronized for all instances in the client scene
   - You should not have physics on the client object (you can check the client properties to remove colliders and rigidbodies on the client)
 - **Custom messages over script:**
   - Right click in a folder in the inspector and select _Create/C# Script NetworkBehaviour_
