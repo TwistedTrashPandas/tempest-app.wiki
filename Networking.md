@@ -16,9 +16,9 @@
 
 ## How to use
 - **Synchronize the transform of an object:**
+  - Add _ServerObject_ script to the object
+  - Set the layer of the object to _Server_
   - Save the object as a Prefab in the _Resources/ServerObjects/_ folder
-  - Set the layer of the prefab to _Server_
-  - Add _ServerObject_ script to that prefab and set the attribute _string:resourceName_ to its name
   - Create instances of this prefab only in the server scene
   - The prefab should be spawned and synchronized for all instances in the client scene
   - You should not have physics on the client object (you can check the client properties to remove colliders and rigidbodies on the client)
