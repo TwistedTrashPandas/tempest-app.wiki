@@ -27,7 +27,7 @@
   - The template script should be created and opened
   - Look at the example from the script and change it accordingly
   - Add the script to a synchronized object with a _ServerObject_ attached to it
-  - GameObjects can now have multiple but different NetworkBehaviours attached to them. If the same NetworkBehaviour script is attached twice, only one of them will receive network messages.
+  - GameObjects can have multiple but different NetworkBehaviours attached to them. If the same NetworkBehaviour script is attached twice, only one of them will receive network messages.
   - You can override the OnClientMessageReceivedRaw(...) function if you want to save data by sending only the bytes instead of a JSON string. You can use the ByteSerializer class to convert a struct into a byte array and the other way around but keep in mind that the struct has to be fixed size and also below 1188 bytes.
 - **Different behaviour for client / server:**
   - The NetworkBehaviour methods StartServer(), UpdateServer() and OnDestroyServer() are basically Start(), Update(), OnDestroy() methods of the MonoBehaviour when the object is on the server. Otherwise StartClient(), UpdateClient() and OnDestroyClient() will be called. If you want to add e.g. OnCollisionEnter(...) with different behaviour on the server/client you can check the _bool:onServer_ attribute of the ServerObject in an if-statement.
