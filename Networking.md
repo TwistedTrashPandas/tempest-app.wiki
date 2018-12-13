@@ -1,5 +1,5 @@
 ## General setup
-- Steam peer-to-peer networking using the Facepunch.Steamworks API
+- Steam networking with a dedicated host using the Facepunch.Steamworks API
 - Steam has to be running in the background for the networking to work
 - One player runs the server scene and the client scene at the same time, all other players only run the client scene
 - The server scene needs a GameServer object and the client scene a GameClient object
@@ -28,6 +28,7 @@
   - Look at the example from the script and change it accordingly
   - Add the script to a synchronized object with a _ServerObject_ attached to it
   - GameObjects can have multiple but different NetworkBehaviours attached to them. If the same NetworkBehaviour script is attached twice, only one of them will receive network messages.
-  - You can override the OnClientMessageReceivedRaw(...) function if you want to save data by sending only the bytes instead of a JSON string. You can use the ByteSerializer class to convert a struct into a byte array and the other way around but keep in mind that the struct has to be fixed size and also below 1188 bytes.
+  - You can override the OnClientMessageReceivedRaw(...) function if you want to save data by sending only the bytes instead of a JSON string. You can use the ByteSerializer class to convert a struct into a byte array and the other way around but keep in mind that the struct has to be fixed size and also below the maximum transmission size of the send type.
 - **Different behaviour for client / server:**
   - The NetworkBehaviour methods StartServer(), UpdateServer() and OnDestroyServer() are basically Start(), Update(), OnDestroy() methods of the MonoBehaviour when the object is on the server. Otherwise StartClient(), UpdateClient() and OnDestroyClient() will be called. If you want to add e.g. OnCollisionEnter(...) with different behaviour on the server/client you can check the _bool:onServer_ attribute of the ServerObject in an if-statement.
+ - The GameServer and GameClient class have UnityEvents that are triggered when they are initialized. This is basically the same as StartServer() and StartClient() from the NetworkBehaviour. Use this instead of a NetworkBehaviour when you don't have to send messages.
