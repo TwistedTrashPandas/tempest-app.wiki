@@ -23,6 +23,8 @@
   - The prefab should be spawned and synchronized for all instances in the client scene
   - You can add ServerObject scripts to children of the prefab, then these children will be synchronized as well
   - You should not have physics on the client object (you can check the client properties to remove colliders and rigidbodies on the client)
+- **Synchronized instantiation**
+  - Instantiating a prefab from the _Resources/ServerObjects/_ folder in the server scene will also instantiate and synchronize it with the client (only ServerObject prefabs can be instantiated/duplicated, e.g it won't work with children)
 - **Custom messages over script:**
   - Right click in a folder in the inspector and select _Create/C# Script NetworkBehaviour_
   - The template script should be created and opened
