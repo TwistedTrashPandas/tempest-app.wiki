@@ -29,8 +29,9 @@
   - Right click in a folder in the inspector and select _Create/C# Script NetworkBehaviour_
   - The template script should be created and opened
   - Look at the example from the script and change it accordingly
-  - Add the script to a synchronized object with a _ServerObject_ attached to it
-  - GameObjects can have multiple but different NetworkBehaviours attached to them. If the same NetworkBehaviour script is attached twice, only one of them will receive network messages.
+  - Add the script to a server object prefab in the _Resources/ServerObjects/_ folder
+  - GameObjects can have multiple NetworkBehaviours attached to them
+  - You cannot add or remove a NetworkBehaviour at runtime
   - You can override the OnClientMessageReceivedRaw(...) function if you want to save data by sending only the bytes instead of a JSON string. You can use the ByteSerializer class to convert a struct into a byte array and the other way around but keep in mind that the struct has to be fixed size and also below the maximum transmission size of the send type.
 - **Different behaviour for client / server:**
   - The NetworkBehaviour methods StartServer(), UpdateServer() and OnDestroyServer() are basically Start(), Update(), OnDestroy() methods of the MonoBehaviour when the object is on the server. Otherwise StartClient(), UpdateClient() and OnDestroyClient() will be called. If you want to add e.g. OnCollisionEnter(...) with different behaviour on the server/client you can check the _bool:onServer_ attribute of the ServerObject in an if-statement.
