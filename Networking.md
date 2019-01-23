@@ -36,3 +36,8 @@
 - **Different behaviour for client / server:**
   - The NetworkBehaviour methods StartServer(), UpdateServer() and OnDestroyServer() are basically Start(), Update(), OnDestroy() methods of the MonoBehaviour when the object is on the server. Otherwise StartClient(), UpdateClient() and OnDestroyClient() will be called. If you want to add e.g. OnCollisionEnter(...) with different behaviour on the server/client you can check the _bool:onServer_ attribute of the ServerObject in an if-statement.
   - The GameServer and GameClient class have UnityEvents that are triggered when they are initialized. This is basically the same as StartServer() and StartClient() from the NetworkBehaviour. Use this instead of a NetworkBehaviour when you don't have to send messages.
+
+## Issues and possible improvements
+- Loading between different scenes should be implemented with a custom messages
+- If the server leaves the game, everything crashes
+- The lobby scene crashes for a lot of people (maybe the fix is to add the app id game "Spacewar" to the steam library)
